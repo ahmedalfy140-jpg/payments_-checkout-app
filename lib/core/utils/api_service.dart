@@ -4,14 +4,14 @@ class ApiService {
   final Dio dio = Dio();
 
   Future<Response> post({
-    required body,
+    required dynamic body,
     required String url,
     required String token,
     String? contentType,
   }) async {
     var response = await dio.post(
-      body,
-      data: url,
+      url,
+      data: body,
       options: Options(
         contentType: contentType,
         headers: {'Authorization': "Bearer $token"},

@@ -21,7 +21,7 @@ class CustomButton extends StatelessWidget {
           shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(15)
         )),
-         child: isLoading ? CircularProgressIndicator(): Center(child: Text(buttonName,style: Styles.style22,)) ,
+         child: isLoading ? Center(child: CircularProgressIndicator()): Center(child: Text(buttonName,style: Styles.style22,)) ,
       ),
     );
   }

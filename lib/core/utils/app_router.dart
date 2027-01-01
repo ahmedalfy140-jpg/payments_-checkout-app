@@ -21,12 +21,12 @@ abstract class AppRouter {
         },
       ),
 
-      GoRoute(
-        path: kPaymentDetailsView,
-        builder: (context, state) {
-          return const PaymentDetailesView();
-        },
-      ),
+      // GoRoute(
+      //   path: kPaymentDetailsView,
+      //   builder: (context, state) {
+      //     return const PaymentDetailesView();
+      //   },
+      // ),
        GoRoute(
         path: kThankYouView,
         builder: (context, state) {

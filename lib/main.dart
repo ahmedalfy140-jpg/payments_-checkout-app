@@ -5,8 +5,9 @@ import 'package:payment_app/core/utils/app_router.dart';
 
 
 void main() {
-
+ WidgetsFlutterBinding.ensureInitialized();
   Stripe.publishableKey=ApiKeys.publishKey;
+  // await Stripe.instance.applySettings();
   runApp(const MyApp());
 }
 

@@ -22,7 +22,7 @@ class PaymentIntentModel {
   final String? receiptEmail;
   final String? review;
   final String? setupFutureUsage;
-  final String? shipping;
+   final String? shipping;
   final String? statementDescriptor;
   final String? statementDescriptorSuffix;
   final String status;
@@ -52,13 +52,15 @@ class PaymentIntentModel {
     this.receiptEmail,
     this.review,
     this.setupFutureUsage,
-    this.shipping,
+     this.shipping,
     this.statementDescriptor,
     this.statementDescriptorSuffix,
     this.transferGroup,
   });
 
+
   factory PaymentIntentModel.fromJson(Map<String, dynamic> json) {
+   
     return PaymentIntentModel(
       id: json['id'],
       object: json['object'],
@@ -66,7 +68,7 @@ class PaymentIntentModel {
       amountCapturable: json['amount_capturable'],
       amountReceived: json['amount_received'],
       automaticPaymentMethodsEnabled:
-          json['automatic_payment_methods']?['enabled'] ?? false,
+           (json['automatic_payment_methods'] as Map<String, dynamic>?)?['enabled'] ?? false,
       canceledAt: json['canceled_at'],
       cancellationReason: json['cancellation_reason'],
       captureMethod: json['capture_method'],
@@ -81,7 +83,7 @@ class PaymentIntentModel {
       receiptEmail: json['receipt_email'],
       review: json['review'],
       setupFutureUsage: json['setup_future_usage'],
-      shipping: json['shipping'],
+      // shipping: json['shipping'],
       statementDescriptor: json['statement_descriptor'],
       statementDescriptorSuffix: json['statement_descriptor_suffix'],
       status: json['status'],
@@ -89,7 +91,7 @@ class PaymentIntentModel {
     );
   }
 
-  Map<String, dynamic> toJson() {
+   Map<String,dynamic> toJson() {
     return {
       'id': id,
       'object': object,
@@ -113,7 +115,7 @@ class PaymentIntentModel {
       'receipt_email': receiptEmail,
       'review': review,
       'setup_future_usage': setupFutureUsage,
-      'shipping': shipping,
+       'shipping': shipping,
       'statement_descriptor': statementDescriptor,
       'statement_descriptor_suffix': statementDescriptorSuffix,
       'status': status,
